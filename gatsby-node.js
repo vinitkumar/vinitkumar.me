@@ -403,9 +403,18 @@ const markdownForFeyro = siteUrl => {
     ]),
     `- **Privacy:** ${feyroData.privacyNote}`,
     ``,
+    `## New in version ${feyroData.versionLabel}`,
+    ``,
+    `Version ${feyroData.version} was released in ${feyroData.released}.`,
+    ``,
+    ...feyroData.news.map(
+      entry =>
+        `- **${entry.title}:** ${entry.body || `${entry.items.join(`. `)}.`}`
+    ),
+    ``,
     `## Price`,
     ``,
-    `Feyro is free to download. Feyro Pro unlocks manual controls, RAW and ProRAW, and the exposure tools. US App Store prices:`,
+    `${feyroData.proSummary} US App Store prices:`,
     ``,
     ...feyroData.plans.map(
       plan => `- **${plan.name}:** ${plan.price} ${plan.period}. ${plan.body}`
