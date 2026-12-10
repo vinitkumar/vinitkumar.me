@@ -16,14 +16,19 @@ import {
   intro,
   kind,
   name,
+  news,
+  newsTeaser,
   plans,
   platform,
   privacyNote,
+  proSummary,
   questions,
+  released,
   seoFullTitle,
   seoTitle,
   subscriptionTerms,
   subtitle,
+  versionLabel,
 } from "../../data/feyro"
 import hero from "../../../content/assets/feyro/hero.jpg"
 import balconyLantern from "../../../content/assets/feyro/shot-balcony-lantern.jpg"
@@ -90,6 +95,9 @@ const FeyroPage = ({ location }) => (
             </a>
             <span className="feyro-hero-platform">{platform}</span>
           </div>
+          <p className="feyro-hero-news">
+            <a href="#feyro-new">New in version {versionLabel}</a>: {newsTeaser}
+          </p>
         </div>
 
         <figure className="feyro-hero-image">
@@ -105,6 +113,29 @@ const FeyroPage = ({ location }) => (
           </figcaption>
         </figure>
       </header>
+
+      <section className="feyro-section" aria-labelledby="feyro-new">
+        <h2 id="feyro-new">New in Feyro {versionLabel}</h2>
+        <p className="feyro-section-lede">
+          Version {versionLabel} is on the App Store, released in {released}. It
+          is a free update.
+        </p>
+        <div className="feyro-features">
+          {news.map((entry) => (
+            <div className="feyro-feature" key={entry.title}>
+              <h3 className="eyebrow">{entry.title}</h3>
+              {entry.body && <p>{entry.body}</p>}
+              {entry.items && (
+                <ul>
+                  {entry.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="feyro-section" aria-labelledby="feyro-shots">
         <h2 id="feyro-shots">Shot on Feyro</h2>
@@ -165,9 +196,7 @@ const FeyroPage = ({ location }) => (
         aria-labelledby="feyro-pro"
       >
         <h2 id="feyro-pro">Feyro Pro</h2>
-        <p className="feyro-section-lede">
-          Unlocks manual controls, RAW and ProRAW, and the exposure tools.
-        </p>
+        <p className="feyro-section-lede">{proSummary}</p>
 
         <div className="feyro-plans">
           {plans.map((plan) => (

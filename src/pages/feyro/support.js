@@ -21,9 +21,9 @@ const SupportPage = ({ location }) => (
 
       <div className="post-content feyro-doc-body">
         <p>
-          Feyro is a pro camera for iPhone: manual shutter, ISO, focus and white
-          balance; HEIF, ProRAW and RAW; and photographs saved exactly as the
-          camera took them.
+          Feyro is a manual camera app for iPhone: manual shutter, ISO, focus
+          and white balance; HEIF, ProRAW and RAW; the rear lenses and the front
+          camera; and photographs saved exactly as the camera took them.
         </p>
 
         {supportQuestions.map((item) => (
@@ -47,7 +47,7 @@ export default SupportPage
 export const Head = ({ location }) => (
   <Seo
     title="Feyro Support"
-    description="Help for Feyro, the manual camera app for iPhone: where photos are kept, formats per lens, Feyro Pro, how to cancel or restore a purchase, the Lock Screen control, and how to get in touch."
+    description="Help for Feyro, the manual camera app for iPhone: where photos are kept, formats per lens, the front camera, HDR review, tripod metering, Feyro Pro, how to cancel or restore a purchase, the Lock Screen control, and how to get in touch."
     pathname={location.pathname}
     schemaType="WebPage"
     structuredData={[buildFaqSchema(supportQuestions)]}

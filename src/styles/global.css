@@ -4602,7 +4602,20 @@ blockquote,
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 1.25rem;
+  margin: 0 0 1rem;
+}
+
+/* One line on the current version, linked to the "New in Feyro" section. */
+.feyro-hero-news {
+  color: var(--text-muted);
+  font-size: var(--font-small);
+  line-height: 1.5;
   margin: 0 0 2rem;
+}
+
+.feyro-hero-news a {
+  color: var(--link-color);
+  font-weight: 700;
 }
 
 /* Stands where the App Store badge will go once the app is live. */
