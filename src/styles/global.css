@@ -4591,7 +4591,6 @@ blockquote,
   margin: 0 0 2rem;
 }
 
-/* Stands where the App Store badge will go once the app is live. */
 /* App Store link, styled as the page's primary button. */
 .feyro-cta {
   background: var(--accent);
@@ -4608,6 +4607,11 @@ blockquote,
 
 .feyro-cta:hover {
   color: var(--terminal-green);
+}
+
+/* The block image drops the inline gap under the Product Hunt badge. */
+.feyro-ph-badge img {
+  display: block;
 }
 
 .feyro-hero-platform {

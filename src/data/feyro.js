@@ -12,6 +12,14 @@ const supportEmail = "mail@vinitkumar.me"
 const platform = "For iPhone. Requires iOS 18 or later."
 const appStoreLabel = "Download on the App Store"
 const appStoreUrl = "https://apps.apple.com/us/app/feyro/id6827645502"
+
+// Product Hunt "featured" badge, as given by Product Hunt's embed code.
+const productHunt = {
+  url: "https://www.producthunt.com/products/feyro?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-feyro",
+  badge:
+    "https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1312614&theme=light&t=1794467468673",
+  alt: "Feyro - Manual iPhone camera that saves exactly what the sensor saw | Product Hunt",
+}
 const appleTermsUrl =
   "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
 
@@ -88,6 +96,7 @@ module.exports = {
   plans,
   platform,
   privacyNote,
+  productHunt,
   promo,
   subscriptionTerms,
   subtitle,

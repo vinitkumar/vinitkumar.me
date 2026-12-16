@@ -14,6 +14,7 @@ import {
   plans,
   platform,
   privacyNote,
+  productHunt,
   promo,
   subscriptionTerms,
   subtitle,
@@ -76,6 +77,19 @@ const FeyroPage = ({ location }) => (
               rel="noopener noreferrer"
             >
               {appStoreLabel}
+            </a>
+            <a
+              className="feyro-ph-badge"
+              href={productHunt.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src={productHunt.badge}
+                width="250"
+                height="54"
+                alt={productHunt.alt}
+              />
             </a>
             <span className="feyro-hero-platform">{platform}</span>
           </div>
