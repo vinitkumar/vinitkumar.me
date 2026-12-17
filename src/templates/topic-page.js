@@ -31,9 +31,6 @@ const TopicPage = ({ data, location, pageContext }) => {
               <div className="blog-post-row-meta">
                 <h2 className="blog-post-row-title">{getPostTitle(node)}</h2>
               </div>
-              <span className="blog-post-row-arrow" aria-hidden="true">
-                →
-              </span>
             </div>
             <span className="blog-post-row-date">{node.frontmatter.date}</span>
             <p className="blog-post-row-excerpt">{getPostDescription(node)}</p>

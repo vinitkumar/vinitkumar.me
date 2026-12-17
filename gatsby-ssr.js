@@ -16,13 +16,13 @@ export const onRenderBody = ({ setHeadComponents, setPreBodyComponents }) => {
     <meta
       key="theme-color-light"
       name="theme-color"
-      content="#FFF8E7"
+      content="#f6f6f2"
       media="(prefers-color-scheme: light)"
     />,
     <meta
       key="theme-color-dark"
       name="theme-color"
-      content="#111215"
+      content="#191a19"
       media="(prefers-color-scheme: dark)"
     />,
   ])

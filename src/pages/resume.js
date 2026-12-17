@@ -66,7 +66,7 @@ const Section = ({ title, children }) => (
 )
 
 const ResumePage = ({ location }) => (
-  <Layout location={location} title="Resume">
+  <Layout location={location} title="Vinit Kumar">
     <article className="resume-page">
       <header className="resume-header">
         <div className="resume-identity">

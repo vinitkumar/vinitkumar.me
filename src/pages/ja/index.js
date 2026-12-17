@@ -25,6 +25,10 @@ export const pageQuery = graphql`
           excerpt(pruneLength: 200)
           fields {
             slug
+            audio {
+              publicURL
+            }
+            audioDuration
           }
           frontmatter {
             date(formatString: "MMMM DD, YYYY")

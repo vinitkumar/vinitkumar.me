@@ -48,6 +48,8 @@ exports.createSchemaCustomization = ({ actions, schema }) => {
       slug: String
       collection: String
       markdownPath: String
+      audio: File @link(by: "relativePath")
+      audioDuration: Float
     }
   `
   
@@ -191,6 +193,17 @@ exports.onCreateNode = ({ node, actions, getNode }) => {
       node,
       value: slug,
     })
+
+    // Include the running time without downloading a recording on the homepage.
+    const audio = node.frontmatter?.featured && readAudioMeta(slug)
+    if (audio) {
+      createNodeField({
+        node,
+        name: "audio",
+        value: `audio/${getAudioName(slug)}.mp3`,
+      })
+      createNodeField({ node, name: "audioDuration", value: audio.durationSeconds })
+    }
 
     createNodeField({
       name: `markdownPath`,

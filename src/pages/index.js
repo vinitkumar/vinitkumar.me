@@ -3,57 +3,64 @@ import { Link, graphql } from "gatsby"
 
 import HomeLayout from "../components/homelayout"
 import Seo from "../components/seo"
+import ArticleRadio from "../components/ArticleRadio"
 import Search from "../components/Search"
 import Pagination from "../components/Pagination"
 import { getPostTitle, getTopicSlug, normalizeTags } from "../utils/content"
-import { getLanguageAlternates, getLocale } from "../utils/i18n"
+import {
+  getLanguageAlternates,
+  getLocale,
+  getLocalizedPath,
+} from "../utils/i18n"
 
 const POSTS_PER_PAGE = 5
 
 const homeCopy = {
   en: {
-    allPosts: (count) => `All Posts (${count})`,
+    allPosts: "All posts",
     allTil: "All TIL",
     eyebrow: "Principal Engineer · Django CMS Fellow",
-    explore: "Explore",
     featured: "Featured",
-    featuredDescription: "Showing my most valuable and impactful writing",
-    featuredPosts: (count) => `Featured Posts (${count})`,
-    featuredWriting: "Featured Writing",
-    intro:
-      "Writing about robust systems, open source, tools, AI workflows, and engineering craft.",
+    featuredWriting: "Featured writing",
+    headline: "I like code that lasts.",
+    intro: (
+      <>
+        I released <Link to="/13-years-of-json2xml/">json2xml</Link> in 2013 and
+        I still maintain it. I write about making{" "}
+        <Link to="/quadratic-loops-django-cms/">django CMS faster</Link>,
+        building my own tools, and{" "}
+        <Link to="/ai-workflow/">working with AI</Link>.
+      </>
+    ),
+    about: "More about me",
     noFeatured: "No featured posts found.",
     originalLanguage: null,
-    shortNotes: "Short Notes",
-    showAll: "Show All Posts",
-    showFeatured: "Show Featured Only",
-    startHere: "Start Here",
-    summary: (start, end, total, featured) =>
-      `Showing ${start}–${end} of ${total} posts • ${featured} featured`,
-    til: "Today I Learned",
+    summary: (start, end, total) => `Showing ${start}–${end} of ${total} posts`,
+    til: "Today I learned",
     topics: "Topics",
     translationNote: null,
     viewAll: "View all",
   },
   ja: {
-    allPosts: (count) => `すべての記事 (${count})`,
+    allPosts: "すべての記事",
     allTil: "TILをすべて見る",
     eyebrow: "プリンシパルエンジニア · Django CMS フェロー",
-    explore: "探す",
     featured: "注目",
-    featuredDescription: "特に価値が高く、影響力のある記事を表示しています",
-    featuredPosts: (count) => `注目の記事 (${count})`,
     featuredWriting: "注目の記事",
-    intro:
-      "堅牢なシステム、オープンソース、開発ツール、AIを活用したワークフロー、そしてエンジニアリングの技術について書いています。",
+    headline: "長く使えるコードが好きです。",
+    intro: (
+      <>
+        2013年に公開した<Link to="/13-years-of-json2xml/">json2xml</Link>
+        を、今もメンテナンスしています。
+        <Link to="/quadratic-loops-django-cms/">django CMSの高速化</Link>
+        や、自分で使うツールの開発、
+        <Link to="/ai-workflow/">AIとの仕事の進め方</Link>について書いています。
+      </>
+    ),
+    about: "プロフィール",
     noFeatured: "注目の記事はまだありません。",
     originalLanguage: "英語",
-    shortNotes: "短いメモ",
-    showAll: "すべての記事を表示",
-    showFeatured: "注目の記事のみ表示",
-    startHere: "はじめに",
-    summary: (start, end, total, featured) =>
-      `${total}件中${start}–${end}件を表示 • 注目記事${featured}件`,
+    summary: (start, end, total) => `${total}件中${start}–${end}件を表示`,
     til: "今日学んだこと",
     topics: "トピック",
     translationNote:
@@ -123,9 +130,8 @@ const BlogIndex = ({
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
-  const filteredPosts = showFeaturedOnly
-    ? allPosts.filter(({ node }) => node.frontmatter.featured)
-    : allPosts
+  const featured = allPosts.filter(({ node }) => node.frontmatter.featured)
+  const filteredPosts = showFeaturedOnly ? featured : allPosts
 
   const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE)
   const startIndex = (currentPage - 1) * POSTS_PER_PAGE
@@ -134,12 +140,9 @@ const BlogIndex = ({
     startIndex + POSTS_PER_PAGE
   )
 
-  const featuredCount = allPosts.filter(
-    ({ node }) => node.frontmatter.featured
-  ).length
-  const featuredPosts = allPosts
-    .filter(({ node }) => node.frontmatter.featured)
-    .slice(0, 4)
+  const featuredCount = featured.length
+  const featuredPosts = featured.slice(0, 4)
+  const recordings = featured.filter(({ node }) => node.fields.audio?.publicURL)
   const topicCounts = allPosts.reduce((counts, { node }) => {
     normalizeTags(node.frontmatter.tags).forEach((tag) => {
       counts[tag] = (counts[tag] || 0) + 1
@@ -155,59 +158,38 @@ const BlogIndex = ({
       <section className="home-intro">
         <div className="home-intro-copy">
           <p className="eyebrow">{copy.eyebrow}</p>
-          <p>{copy.intro}</p>
-          {copy.translationNote && <p>{copy.translationNote}</p>}
+          <h2>{copy.headline}</h2>
+          <p className="home-intro-text">{copy.intro}</p>
+          {copy.translationNote && (
+            <p className="home-intro-note">{copy.translationNote}</p>
+          )}
+          <div className="home-intro-actions">
+            <Link to={getLocalizedPath("/about/", locale)}>{copy.about}</Link>
+            <a href="/rss.xml">RSS</a>
+          </div>
         </div>
-        <div className="home-intro-actions">
-          <a href="/rss.xml" className="text-action">
-            RSS
-          </a>
-        </div>
+        {recordings.length > 0 && (
+          <ArticleRadio recordings={recordings} locale={locale} />
+        )}
       </section>
 
-      <Search locale={locale} posts={allPosts} />
-
-      <section className="home-section writing-index">
+      <section className="writing-index">
         <div className="filter-controls">
-          <div>
-            <h3
-              style={{
-                margin: 0,
-                fontSize: "1.5rem",
-                color: "var(--text)",
-                marginBottom: "0.25rem",
-              }}
-            >
-              {showFeaturedOnly ? (
-                <>{copy.featuredPosts(featuredCount)}</>
-              ) : (
-                <>{copy.allPosts(allPosts.length)}</>
-              )}
-            </h3>
-            <p
-              style={{
-                margin: 0,
-                fontSize: "1.1rem",
-                color: "var(--text-muted)",
-              }}
-            >
-              {showFeaturedOnly
-                ? copy.featuredDescription
-                : copy.summary(
-                    startIndex + 1,
-                    Math.min(startIndex + POSTS_PER_PAGE, filteredPosts.length),
-                    filteredPosts.length,
-                    featuredCount
-                  )}
-            </p>
-          </div>
-
           <button
-            onClick={toggleFeaturedFilter}
-            className={`filter-btn ${showFeaturedOnly ? "filter-btn--active" : ""}`}
+            className="filter-btn"
+            aria-pressed={!showFeaturedOnly}
+            onClick={showFeaturedOnly ? toggleFeaturedFilter : undefined}
           >
-            {showFeaturedOnly ? copy.showAll : copy.showFeatured}
+            {copy.allPosts} <span>{allPosts.length}</span>
           </button>
+          <button
+            className="filter-btn"
+            aria-pressed={showFeaturedOnly}
+            onClick={showFeaturedOnly ? undefined : toggleFeaturedFilter}
+          >
+            {copy.featured} <span>{featuredCount}</span>
+          </button>
+          <Search locale={locale} posts={allPosts} />
         </div>
 
         <div className="blog-posts-list">
@@ -242,7 +224,6 @@ const BlogIndex = ({
                       {title}
                     </h2>
                   </div>
-                  <span className="blog-post-row-arrow">→</span>
                 </div>
                 <span className="blog-post-row-date">
                   {node.frontmatter.date}
@@ -258,7 +239,15 @@ const BlogIndex = ({
           })}
         </div>
 
-        {/* Pagination */}
+        {paginatedPosts.length > 0 && (
+          <p className="post-range" role="status">
+            {copy.summary(
+              startIndex + 1,
+              startIndex + paginatedPosts.length,
+              filteredPosts.length
+            )}
+          </p>
+        )}
         <Pagination
           currentPage={currentPage}
           locale={locale}
@@ -268,15 +257,7 @@ const BlogIndex = ({
 
         {/* No posts message for featured filter */}
         {showFeaturedOnly && paginatedPosts.length === 0 && (
-          <div
-            style={{
-              textAlign: "center",
-              padding: "3rem",
-              color: "var(--text-muted)",
-            }}
-          >
-            <p style={{ fontSize: "1.1rem" }}>{copy.noFeatured}</p>
-          </div>
+          <p className="post-range">{copy.noFeatured}</p>
         )}
       </section>
 
@@ -284,10 +265,7 @@ const BlogIndex = ({
         {featuredPosts.length > 0 && (
           <div className="discovery-panel start-here-panel">
             <div className="section-heading">
-              <div>
-                <p className="eyebrow">{copy.startHere}</p>
-                <h2>{copy.featuredWriting}</h2>
-              </div>
+              <h2>{copy.featuredWriting}</h2>
               <button
                 onClick={() => {
                   setShowFeaturedOnly(true)
@@ -318,10 +296,7 @@ const BlogIndex = ({
 
         <div className="discovery-panel topics-panel">
           <div className="section-heading">
-            <div>
-              <p className="eyebrow">{copy.explore}</p>
-              <h2>{copy.topics}</h2>
-            </div>
+            <h2>{copy.topics}</h2>
           </div>
           <div className="topic-cloud">
             {topTopics.map(([tag, count]) => (
@@ -336,10 +311,7 @@ const BlogIndex = ({
         {tilPosts.length > 0 && (
           <div className="discovery-panel til-panel">
             <div className="section-heading">
-              <div>
-                <p className="eyebrow">{copy.til}</p>
-                <h2>{copy.shortNotes}</h2>
-              </div>
+              <h2>{copy.til}</h2>
               <Link to="/til" className="text-action">
                 {copy.allTil}
               </Link>
@@ -415,6 +387,10 @@ export const pageQuery = graphql`
           excerpt(pruneLength: 200)
           fields {
             slug
+            audio {
+              publicURL
+            }
+            audioDuration
           }
           frontmatter {
             date(formatString: "MMMM DD, YYYY")

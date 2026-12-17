@@ -1,0 +1,297 @@
+/* Audio player, drawn as a flat faceplate: planes, hairlines and dots.
+   Nothing imitates plastic or depth. Sizes are in cqi so the drawing keeps
+   its proportions at any width; orange marks the play control and the
+   playhead, the two things that are live. */
+.radio {
+  container-type: inline-size;
+  margin: 0;
+  width: 100%;
+  max-width: 28rem;
+  justify-self: end;
+}
+
+.radio-body {
+  --ink: var(--text);
+  display: grid;
+  grid-template-columns: 34cqi minmax(0, 1fr);
+  align-items: center;
+  gap: 6cqi;
+  padding: 5cqi 6cqi;
+  color: var(--ink);
+  background: var(--gray-100);
+  border: 1px solid var(--gray-line);
+  border-radius: 2.4cqi;
+}
+
+/* The mask lets the perforation take a colour from the theme: ink on the
+   light plate, a recessed grey on the dark one. */
+.radio-grille {
+  aspect-ratio: 1;
+  background: var(--ink);
+  background: light-dark(var(--ink), var(--gray-300));
+  mask: url("../images/grille.svg") center / contain no-repeat;
+  -webkit-mask: url("../images/grille.svg") center / contain no-repeat;
+}
+
+.radio-panel {
+  display: grid;
+  gap: 3.4cqi;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: max(0.6875rem, 2.8cqi);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.radio-time,
+.radio-scale,
+.radio figcaption span {
+  font: 450 max(0.625rem, 2.5cqi) / 1.2 var(--font-family-code);
+}
+
+/* Status lamp: a ring when idle, filled while a recording plays. */
+.radio-label i {
+  display: inline-block;
+  width: 1.7cqi;
+  height: 1.7cqi;
+  margin-right: 0.8cqi;
+  border: 1px solid var(--text-muted);
+  border-radius: 50%;
+}
+
+.radio-label i.lit {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
+/* Minute scale. A short tick per minute, a long tick and a number on every
+   round step. The numbers sit above the track, clear of the playhead. */
+.radio-scale {
+  --numbers: 4.4cqi;
+  --track: 7cqi;
+  position: relative;
+  height: calc(var(--numbers) + var(--track));
+  color: var(--text-muted);
+}
+
+.radio-scale::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--track);
+  border-bottom: 1px solid var(--ink);
+  background:
+    linear-gradient(90deg, var(--ink) 1px, transparent 0) 0 100% / var(--step)
+      100% repeat-x,
+    linear-gradient(90deg, var(--ink) 1px, transparent 0) 0 100% / var(--minute)
+      45% repeat-x;
+}
+
+.radio-scale div {
+  position: relative;
+}
+
+.radio-scale span {
+  position: absolute;
+  white-space: nowrap;
+}
+
+.radio input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  background: none;
+  appearance: none;
+}
+
+.radio-scale input {
+  top: var(--numbers);
+  height: var(--track);
+}
+
+/* The playhead. Its 2px line sits on the scale; the thumb box is wider so
+   the line stays inside the track at both ends. */
+.radio-scale input::-webkit-slider-thumb {
+  appearance: none;
+  width: 2px;
+  height: var(--track);
+  background: var(--signal);
+}
+
+.radio-scale input::-moz-range-thumb {
+  border: 0;
+  border-radius: 0;
+  width: 2px;
+  height: var(--track);
+  background: var(--signal);
+}
+
+.radio-scale input:focus-visible,
+.radio-controls button:focus-visible,
+.radio-speed:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 0.8cqi;
+}
+
+.radio-controls {
+  display: flex;
+  align-items: center;
+  gap: 2cqi;
+}
+
+.radio-controls button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 8cqi;
+  height: 8cqi;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--background);
+  cursor: pointer;
+  appearance: none;
+}
+
+/* Extends the pressable area to 44px without changing the drawing. */
+.radio-controls button::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(100%, 2.75rem);
+  height: max(100%, 2.75rem);
+  transform: translate(-50%, -50%);
+}
+
+.radio-controls button.radio-play {
+  width: 10.4cqi;
+  height: 10.4cqi;
+  background: var(--signal);
+  color: #20211f;
+}
+
+.radio-controls button:hover {
+  background: var(--text-muted);
+}
+
+.radio-controls button.radio-play:hover {
+  background: var(--signal);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.radio-controls svg {
+  width: 50%;
+  fill: currentColor;
+}
+
+/* Speed: a pointer on a disc. The six ticks are the six speeds it can
+   take, 0.75× to 2× in quarter steps. */
+.radio-speed {
+  position: relative;
+  width: 9.5cqi;
+  aspect-ratio: 1;
+  margin: 0 2.2cqi 0 auto;
+}
+
+.radio-speed::before {
+  content: "";
+  position: absolute;
+  inset: -2.2cqi;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from -121.5deg,
+    var(--ink) 0deg 3deg,
+    transparent 3deg 48deg
+  );
+  mask:
+    radial-gradient(closest-side, transparent 82%, black 83%),
+    conic-gradient(from -122deg, black 244deg, transparent 0);
+  mask-composite: intersect;
+  -webkit-mask:
+    radial-gradient(closest-side, transparent 82%, black 83%),
+    conic-gradient(from -122deg, black 244deg, transparent 0);
+  -webkit-mask-composite: source-in;
+}
+
+.radio-speed span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--background-card);
+  font: 500 max(0.625rem, 2.5cqi) var(--font-family-code);
+}
+
+.radio-speed span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--ink), var(--ink)) center 0 / 1px 2.4cqi
+    no-repeat;
+  transform: rotate(var(--angle));
+}
+
+.radio-speed input {
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.radio figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.radio figcaption span {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.radio figcaption a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: underline 1px var(--gray-300);
+  text-underline-offset: 0.2em;
+}
+
+/* Narrow: the grille shrinks so the controls reach a usable size. */
+@container (max-width: 24rem) {
+  .radio-body {
+    grid-template-columns: 24cqi minmax(0, 1fr);
+    gap: 5cqi;
+    padding: 5cqi;
+  }
+
+  .radio-scale {
+    --numbers: 5.5cqi;
+    --track: 9cqi;
+  }
+
+  .radio-controls button {
+    width: 10.5cqi;
+    height: 10.5cqi;
+  }
+
+  .radio-controls button.radio-play {
+    width: 12.5cqi;
+    height: 12.5cqi;
+  }
+
+  .radio-speed {
+    width: 12cqi;
+  }
+}
