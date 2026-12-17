@@ -1,9 +1,10 @@
 import React from "react"
+import Seo from "../components/seo"
 import Layout from "../components/layout"
 
 const AITransparencyPage = ({ location }) => {
   return (
-    <Layout location={location} title="AI Transparency">
+    <Layout location={location} title="Vinit Kumar">
       <h1>AI Transparency</h1>
       <p>
         I use AI tools in both writing and software development. This page
@@ -44,3 +45,7 @@ const AITransparencyPage = ({ location }) => {
 }
 
 export default AITransparencyPage
+
+export const Head = ({ location }) => (
+  <Seo title="AI Transparency" pathname={location.pathname} />
+)

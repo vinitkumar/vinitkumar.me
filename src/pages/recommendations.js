@@ -315,9 +315,6 @@ const formatRecommendationDate = (value, locale) =>
     }
   )
 
-const getInitials = (rec) =>
-  `${rec.firstName?.[0] || ""}${rec.lastName?.[0] || ""}`.toUpperCase()
-
 const getPersonName = (rec) => `${rec.firstName} ${rec.lastName}`.trim()
 
 const getRoleLine = (rec, locale) =>
@@ -325,63 +322,26 @@ const getRoleLine = (rec, locale) =>
     .filter(Boolean)
     .join(locale === "ja" ? "、" : " at ")
 
-const themeSignals = [
-  {
-    label: "Systems builder",
-    labelJa: "システム構築者",
-    terms: ["django", "python", "systems", "architecture", "technical"],
-  },
-  {
-    label: "Mentor",
-    labelJa: "メンター",
-    terms: ["mentor", "guidance", "learned", "taught", "help"],
-  },
-  {
-    label: "Reliable teammate",
-    labelJa: "信頼できるチームメイト",
-    terms: ["reliable", "team", "collaborating", "collaboration", "remote"],
-  },
-  {
-    label: "Pragmatic problem solver",
-    labelJa: "実践的な問題解決者",
-    terms: ["problem", "solve", "debugging", "pragmatic", "approach"],
-  },
-]
-
 const recommendationsCopy = {
   en: {
-    allRecommendations: "All recommendations",
-    archive: "Archive",
     ariaLabel: "Recommendation summary",
-    heroEyebrow: "Recommendations",
     heroText:
-      "A decade-plus record from founders, product leaders, engineers, open source maintainers, support teams, and mentees across startups, remote teams, and community projects.",
-    heroTitle: "What colleagues say after working with me.",
-    organizations: "organizations",
+      "From colleagues, open source collaborators, and people I’ve mentored.",
+    heroTitle: "Working with me",
+    organizations: "Organizations",
     originalLanguageNote: null,
-    patterns: "Patterns across the recommendations",
-    recentProof: "Recent Proof",
-    recommendations: "recommendations",
-    recurringSignals: "Recurring Signals",
-    selectedRecommendations: "Selected recommendations",
-    workingHistory: "working history",
+    recommendations: "Recommendations",
+    workingHistory: "Working history",
   },
   ja: {
-    allRecommendations: "すべての推薦文",
-    archive: "アーカイブ",
     ariaLabel: "推薦文の概要",
-    heroEyebrow: "推薦文",
     heroText:
-      "スタートアップ、リモートチーム、コミュニティプロジェクトで共に働いた創業者、プロダクトリーダー、エンジニア、オープンソースメンテナー、サポートチーム、メンティーから寄せられた10年以上の記録です。",
-    heroTitle: "一緒に働いた仲間からの言葉。",
+      "同僚やオープンソースの仲間、メンターとして関わった方々からの推薦文です。",
+    heroTitle: "一緒に働いた仲間からの言葉",
     organizations: "組織",
     originalLanguageNote:
       "推薦者の言葉と意図を正確に保つため、推薦文の本文は原文の英語で掲載しています。",
-    patterns: "推薦文に繰り返し現れる評価",
-    recentProof: "最近の評価",
     recommendations: "推薦文",
-    recurringSignals: "共通する評価",
-    selectedRecommendations: "主な推薦文",
     workingHistory: "活動期間",
   },
 }
@@ -413,132 +373,61 @@ const ValueComponent = (props) => {
   )
   const startYear = Math.min(...years)
   const endYear = Math.max(...years)
-  const spotlightRecommendations = sortedRecommendations.slice(0, 3)
-  const themeCounts = themeSignals.map((theme) => ({
-    ...theme,
-    count: recommendations.filter((rec) => {
-      const text = rec.text.toLowerCase()
-      return theme.terms.some((term) => text.includes(term))
-    }).length,
-  }))
 
   return (
     <Layout location={props.location} title={title}>
-      <div className="recommendations-container">
-        <header className="recommendations-hero">
-          <p className="eyebrow">{copy.heroEyebrow}</p>
+      <div className="recommendations-page">
+        <header className="page-head">
           <h1>{copy.heroTitle}</h1>
           <p>{copy.heroText}</p>
           {copy.originalLanguageNote && <p>{copy.originalLanguageNote}</p>}
         </header>
 
-        <section className="recommendation-metrics" aria-label={copy.ariaLabel}>
+        <dl className="figures" aria-label={copy.ariaLabel}>
           <div>
-            <strong>{recommendations.length}</strong>
-            <span>{copy.recommendations}</span>
-          </div>
-          <div>
-            <strong>{companies.size}</strong>
-            <span>{copy.organizations}</span>
+            <dt>{copy.recommendations}</dt>
+            <dd>{recommendations.length}</dd>
           </div>
           <div>
-            <strong>
-              {startYear}-{endYear}
-            </strong>
-            <span>{copy.workingHistory}</span>
+            <dt>{copy.organizations}</dt>
+            <dd>{companies.size}</dd>
           </div>
-        </section>
+          <div>
+            <dt>{copy.workingHistory}</dt>
+            <dd>
+              {startYear}–{endYear}
+            </dd>
+          </div>
+        </dl>
 
-        <section className="recommendation-themes">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">{copy.recurringSignals}</p>
-              <h2>{copy.patterns}</h2>
-            </div>
-          </div>
-          <div className="recommendation-theme-grid">
-            {themeCounts.map((theme) => (
-              <div className="recommendation-theme" key={theme.label}>
-                <span>{theme.count}</span>
-                <strong>{locale === "ja" ? theme.labelJa : theme.label}</strong>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="recommendation-spotlight">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">{copy.recentProof}</p>
-              <h2>{copy.selectedRecommendations}</h2>
-            </div>
-          </div>
-          <div className="recommendation-spotlight-grid">
-            {spotlightRecommendations.map((rec) => (
-              <article
-                className="recommendation-spotlight-card"
-                key={`${rec.firstName}-${rec.lastName}-${rec.creationDate}`}
-              >
-                <blockquote lang={locale === "ja" ? "en" : undefined}>
-                  {rec.text}
-                </blockquote>
-                <footer>
-                  <div className="avatar" aria-hidden="true">
-                    {getInitials(rec)}
-                  </div>
-                  <div>
-                    <strong>{getPersonName(rec)}</strong>
-                    <span lang={locale === "ja" ? "en" : undefined}>
-                      {getRoleLine(rec, locale)}
-                    </span>
-                  </div>
-                </footer>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="recommendation-list-section">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">{copy.archive}</p>
-              <h2>{copy.allRecommendations}</h2>
-            </div>
-          </div>
-          <div className="recommendations-list">
-            {sortedRecommendations.map((rec) => (
-              <article
-                className="recommendation-row"
-                key={`${rec.firstName}-${rec.lastName}-${rec.creationDate}`}
-              >
-                <div className="recommendation-person">
-                  <div className="avatar" aria-hidden="true">
-                    {getInitials(rec)}
-                  </div>
-                  <div>
-                    <h3>{getPersonName(rec)}</h3>
-                    <p lang={locale === "ja" ? "en" : undefined}>
-                      {getRoleLine(rec, locale)}
-                    </p>
-                    <time
-                      dateTime={parseRecommendationDate(
-                        rec.creationDate
-                      ).toISOString()}
-                    >
-                      {formatRecommendationDate(rec.creationDate, locale)}
-                    </time>
-                  </div>
-                </div>
-                <p
-                  className="recommendation-text"
-                  lang={locale === "ja" ? "en" : undefined}
-                >
-                  {rec.text}
+        <div className="recommendations-list">
+          {sortedRecommendations.map((rec) => (
+            <article
+              className="sheet"
+              key={`${rec.firstName}-${rec.lastName}-${rec.creationDate}`}
+            >
+              <header>
+                <h2>{getPersonName(rec)}</h2>
+                <p lang={locale === "ja" ? "en" : undefined}>
+                  {getRoleLine(rec, locale)}
                 </p>
-              </article>
-            ))}
-          </div>
-        </section>
+                <time
+                  dateTime={parseRecommendationDate(
+                    rec.creationDate
+                  ).toISOString()}
+                >
+                  {formatRecommendationDate(rec.creationDate, locale)}
+                </time>
+              </header>
+              <p
+                className="recommendation-text"
+                lang={locale === "ja" ? "en" : undefined}
+              >
+                {rec.text}
+              </p>
+            </article>
+          ))}
+        </div>
       </div>
     </Layout>
   )

@@ -220,10 +220,7 @@ const BlogPostTemplate = ({ data, location, pageContext }) => {
       {relatedPosts.length > 0 && (
         <section className="related-posts">
           <div className="section-heading">
-            <div>
-              <p className="eyebrow">Keep Reading</p>
-              <h2>Related Posts</h2>
-            </div>
+            <h2>Related posts</h2>
           </div>
           <div className="compact-post-list">
             {relatedPosts.map(({ node }) => (

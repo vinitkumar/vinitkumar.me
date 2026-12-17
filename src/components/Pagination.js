@@ -56,9 +56,9 @@ const Pagination = ({
         className="pagination-btn pagination-prev"
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        aria-label={isJapanese ? "前のページ" : "Previous page"}
+        aria-label={isJapanese ? "前へ" : "Previous page"}
       >
-        ← {isJapanese ? "前へ" : "Prev"}
+        ← {isJapanese ? "前へ" : "Previous"}
       </button>
 
       <div className="pagination-numbers">
@@ -85,7 +85,7 @@ const Pagination = ({
         className="pagination-btn pagination-next"
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        aria-label={isJapanese ? "次のページ" : "Next page"}
+        aria-label={isJapanese ? "次へ" : "Next page"}
       >
         {isJapanese ? "次へ" : "Next"} →
       </button>

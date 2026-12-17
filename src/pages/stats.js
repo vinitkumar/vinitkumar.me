@@ -37,69 +37,48 @@ const statsCopy = {
     ariaLabel: "Writing summary",
     averageLength: "Average length",
     averageRead: "Average read",
-    cadence: "Cadence",
-    currentEra: "Current era",
-    depth: "Depth",
     essays: "Essays",
     featuredPosts: "Featured posts",
-    heroEyebrow: "Writing Stats",
     heroText:
-      "A quantitative view of the site: publishing cadence, topic weight, long-form depth, and the themes that keep showing up over time.",
-    heroTitle: "The archive as a map of long-running technical taste.",
+      "What I write about, how often I publish, and how long it takes to read.",
+    heroTitle: "Writing stats",
     longestEssays: "Longest essays",
     mostActiveYear: "Most active year",
-    posts: (count) => `${count} post${count === 1 ? "" : "s"}`,
     postsByYear: "Posts by year",
     publishedPieces: "Published pieces",
-    quickRead: "Quick Read",
     readingHours: "Reading hours",
-    signals: "Signals",
-    startHere: "Start Here",
-    themes: "Themes",
+    signals: "Averages",
     tilNotes: "TIL notes",
-    timeline: "Timeline",
-    topTopics: "Most written about topics",
+    topTopics: "Topics",
     totalWords: "Total words",
     words: (count) => `${count} words`,
     wordsPerPiece: (count) => `${count} words per piece`,
     minutes: (count) => `${count} minutes`,
     yearsPeak: (years, peak) => `${years} years · peak ${peak}`,
     activeYear: (year, count) => `${year} with ${count} posts`,
-    writingEras: "Writing eras",
   },
   ja: {
     ariaLabel: "執筆統計の概要",
     averageLength: "平均の長さ",
     averageRead: "平均読了時間",
-    cadence: "公開ペース",
-    currentEra: "現在の時期",
-    depth: "深さ",
     essays: "エッセイ",
     featuredPosts: "注目の記事",
-    heroEyebrow: "執筆統計",
-    heroText:
-      "公開ペース、トピックの比重、長文記事の深さ、そして長年にわたり繰り返し現れるテーマから、このサイトを数字で眺めます。",
-    heroTitle: "長年にわたる技術的な関心を、アーカイブから読み解く。",
+    heroText: "記事のテーマ、公開頻度、読了時間をまとめました。",
+    heroTitle: "執筆統計",
     longestEssays: "最も長いエッセイ",
     mostActiveYear: "最も活発な年",
-    posts: (count) => `${count}件の記事`,
     postsByYear: "年別の記事数",
     publishedPieces: "公開コンテンツ",
-    quickRead: "概要",
     readingHours: "読了時間",
-    signals: "主な数字",
-    startHere: "はじめに",
-    themes: "テーマ",
+    signals: "平均",
     tilNotes: "TILメモ",
-    timeline: "年表",
-    topTopics: "最も多く書いたトピック",
+    topTopics: "トピック",
     totalWords: "総単語数",
     words: (count) => `${count}語`,
     wordsPerPiece: (count) => `1件あたり${count}語`,
     minutes: (count) => `${count}分`,
     yearsPeak: (years, peak) => `${years}年間 · 最多 ${peak}年`,
     activeYear: (year, count) => `${year}年、${count}件`,
-    writingEras: "執筆の時期",
   },
 }
 
@@ -210,32 +189,24 @@ const StatsIndex = (props) => {
   return (
     <Layout location={props.location} title={title}>
       <div className="stats-page">
-        <header className="stats-hero">
-          <p className="eyebrow">{copy.heroEyebrow}</p>
+        <header className="page-head">
           <h1>{copy.heroTitle}</h1>
           <p>{copy.heroText}</p>
         </header>
 
-        <section className="stats-metrics" aria-label={copy.ariaLabel}>
+        <dl className="figures" aria-label={copy.ariaLabel}>
           {metrics.map((metric) => (
             <div key={metric.label}>
-              <strong>{metric.value}</strong>
-              <span>{metric.label}</span>
+              <dt>{metric.label}</dt>
+              <dd>{metric.value}</dd>
             </div>
           ))}
-        </section>
+        </dl>
 
-        <section className="stats-split">
-          <div className="stats-panel stats-panel-large">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">{copy.cadence}</p>
-                <h2>{copy.postsByYear}</h2>
-              </div>
-              <span className="stats-note">
-                {copy.yearsPeak(writingYears, mostActiveYear?.year)}
-              </span>
-            </div>
+        {/* One row per year: count as a bar and a number, with the era. */}
+        <section className="sheet">
+          <h2>{copy.postsByYear}</h2>
+          <div>
             <div className="year-bars">
               {sortedYears.map((entry) => (
                 <div className="year-bar-row" key={entry.year}>
@@ -249,51 +220,41 @@ const StatsIndex = (props) => {
                     />
                   </div>
                   <strong>{entry.count}</strong>
+                  <span className="year-bar-era">{entry.era}</span>
                 </div>
               ))}
             </div>
+            <p className="sheet-note">
+              {copy.yearsPeak(writingYears, mostActiveYear?.year)}
+            </p>
           </div>
-
-          <aside className="stats-panel">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">{copy.quickRead}</p>
-                <h2>{copy.signals}</h2>
-              </div>
-            </div>
-            <dl className="stats-facts">
-              <div>
-                <dt>{copy.mostActiveYear}</dt>
-                <dd>
-                  {copy.activeYear(mostActiveYear?.year, mostActiveYear?.count)}
-                </dd>
-              </div>
-              <div>
-                <dt>{copy.averageLength}</dt>
-                <dd>
-                  {copy.wordsPerPiece(formatNumber(avgWordsPerPost, locale))}
-                </dd>
-              </div>
-              <div>
-                <dt>{copy.averageRead}</dt>
-                <dd>{copy.minutes(avgReadTime)}</dd>
-              </div>
-              <div>
-                <dt>{copy.currentEra}</dt>
-                <dd>{getEra(endYear, locale)}</dd>
-              </div>
-            </dl>
-          </aside>
         </section>
 
-        <section className="stats-panel">
-          <div className="section-heading">
+        <section className="sheet">
+          <h2>{copy.signals}</h2>
+          <dl className="facts">
             <div>
-              <p className="eyebrow">{copy.themes}</p>
-              <h2>{copy.topTopics}</h2>
+              <dt>{copy.mostActiveYear}</dt>
+              <dd>
+                {copy.activeYear(mostActiveYear?.year, mostActiveYear?.count)}
+              </dd>
             </div>
-          </div>
-          <div className="topic-cloud stats-topic-cloud">
+            <div>
+              <dt>{copy.averageLength}</dt>
+              <dd>
+                {copy.wordsPerPiece(formatNumber(avgWordsPerPost, locale))}
+              </dd>
+            </div>
+            <div>
+              <dt>{copy.averageRead}</dt>
+              <dd>{copy.minutes(avgReadTime)}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section className="sheet">
+          <h2>{copy.topTopics}</h2>
+          <div className="topic-cloud">
             {topTopics.map(([tag, count]) => (
               <Link key={tag} to={getTopicSlug(tag)} className="topic-pill">
                 {tag}
@@ -303,73 +264,41 @@ const StatsIndex = (props) => {
           </div>
         </section>
 
-        <section className="stats-panel">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">{copy.timeline}</p>
-              <h2>{copy.writingEras}</h2>
-            </div>
-          </div>
-          <div className="era-grid">
-            {sortedYears.map((entry) => (
-              <div className="era-card" key={entry.year}>
-                <span>{entry.year}</span>
-                <strong>{entry.era}</strong>
-                <p>{copy.posts(entry.count)}</p>
-              </div>
+        <section className="sheet">
+          <h2>{copy.longestEssays}</h2>
+          <div className="compact-post-list">
+            {longestPosts.map((post) => (
+              <Link
+                key={post.fields.slug}
+                to={post.fields.slug}
+                className="compact-post-link"
+              >
+                <span>
+                  {copy.words(formatNumber(post.wordCount?.words || 0, locale))}
+                </span>
+                <strong lang={locale === "ja" ? "en" : undefined}>
+                  {getPostTitle(post)}
+                </strong>
+              </Link>
             ))}
           </div>
         </section>
 
-        <section className="stats-split">
-          <div className="stats-panel">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">{copy.depth}</p>
-                <h2>{copy.longestEssays}</h2>
-              </div>
-            </div>
-            <div className="compact-post-list">
-              {longestPosts.map((post) => (
-                <Link
-                  key={post.fields.slug}
-                  to={post.fields.slug}
-                  className="compact-post-link"
-                >
-                  <span>
-                    {copy.words(
-                      formatNumber(post.wordCount?.words || 0, locale)
-                    )}
-                  </span>
-                  <strong lang={locale === "ja" ? "en" : undefined}>
-                    {getPostTitle(post)}
-                  </strong>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="stats-panel">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">{copy.startHere}</p>
-                <h2>{copy.featuredPosts}</h2>
-              </div>
-            </div>
-            <div className="compact-post-list">
-              {featuredPosts.map((post) => (
-                <Link
-                  key={post.fields.slug}
-                  to={post.fields.slug}
-                  className="compact-post-link"
-                >
-                  <span>{formatDate(post.frontmatter.date, locale)}</span>
-                  <strong lang={locale === "ja" ? "en" : undefined}>
-                    {getPostTitle(post)}
-                  </strong>
-                </Link>
-              ))}
-            </div>
+        <section className="sheet">
+          <h2>{copy.featuredPosts}</h2>
+          <div className="compact-post-list">
+            {featuredPosts.map((post) => (
+              <Link
+                key={post.fields.slug}
+                to={post.fields.slug}
+                className="compact-post-link"
+              >
+                <span>{formatDate(post.frontmatter.date, locale)}</span>
+                <strong lang={locale === "ja" ? "en" : undefined}>
+                  {getPostTitle(post)}
+                </strong>
+              </Link>
+            ))}
           </div>
         </section>
       </div>

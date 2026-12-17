@@ -1,9 +1,10 @@
 import React from "react"
+import Seo from "../components/seo"
 import Layout from "../components/layout"
 
 const ValuesPage = ({ location }) => {
   return (
-    <Layout location={location} title="Values">
+    <Layout location={location} title="Vinit Kumar">
       <h1>Values</h1>
       <p>
         These principles guide how I build software, work with people, and
@@ -45,3 +46,7 @@ const ValuesPage = ({ location }) => {
 }
 
 export default ValuesPage
+
+export const Head = ({ location }) => (
+  <Seo title="Values" pathname={location.pathname} />
+)

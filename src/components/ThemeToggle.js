@@ -1,115 +1,67 @@
-import React, { useState, useEffect } from "react"
+import React, { useSyncExternalStore } from "react"
 
 const labels = {
   en: {
     auto: "Auto",
-    autoAria: "Auto theme (follows system)",
     autoTitle: "Follow system preference",
     dark: "Dark",
-    darkAria: "Dark theme",
     darkTitle: "Dark mode",
     light: "Light",
-    lightAria: "Light theme",
     lightTitle: "Light mode",
   },
   ja: {
     auto: "自動",
-    autoAria: "自動テーマ（システム設定に従う）",
     autoTitle: "システム設定に従う",
     dark: "ダーク",
-    darkAria: "ダークテーマ",
     darkTitle: "ダークモード",
     light: "ライト",
-    lightAria: "ライトテーマ",
     lightTitle: "ライトモード",
   },
 }
 
-const ThemeToggle = ({ compact = false, locale = "en" }) => {
-  const [colorScheme, setColorScheme] = useState("auto")
-  const copy = labels[locale]
+const THEME_CHANGE = "site-theme-change"
+const schemes = ["auto", "light", "dark"]
 
-  useEffect(() => {
-    const saved = localStorage.getItem("colorScheme") || "auto"
-    setColorScheme(saved)
-    applyColorScheme(saved)
-  }, [])
+// The header and footer share the theme applied before hydration.
+const readScheme = () => document.documentElement.dataset.theme || "auto"
+const subscribe = (notify) => {
+  window.addEventListener(THEME_CHANGE, notify)
+  return () => window.removeEventListener(THEME_CHANGE, notify)
+}
 
-  const applyColorScheme = (scheme) => {
-    const root = document.documentElement
-    if (scheme === "auto") {
-      root.removeAttribute("data-theme")
-    } else {
-      root.setAttribute("data-theme", scheme)
-    }
+const applyScheme = (scheme) => {
+  const root = document.documentElement
+  if (scheme === "auto") {
+    delete root.dataset.theme
+  } else {
+    root.dataset.theme = scheme
   }
 
-  const handleSchemeChange = (scheme) => {
-    setColorScheme(scheme)
+  window.dispatchEvent(new Event(THEME_CHANGE))
+  try {
     localStorage.setItem("colorScheme", scheme)
-    applyColorScheme(scheme)
+  } catch {
+    // The in-page selection still works when storage is disabled.
   }
+}
 
-  if (compact) {
-    return (
-      <span className="theme-toggle-group theme-toggle-compact">
-        <button
-          className={`theme-btn ${colorScheme === "auto" ? "active" : ""}`}
-          onClick={() => handleSchemeChange("auto")}
-          aria-label={copy.autoAria}
-          title={copy.autoTitle}
-        >
-          ◐
-        </button>
-        <button
-          className={`theme-btn ${colorScheme === "light" ? "active" : ""}`}
-          onClick={() => handleSchemeChange("light")}
-          aria-label={copy.lightAria}
-          title={copy.lightTitle}
-        >
-          ☀
-        </button>
-        <button
-          className={`theme-btn ${colorScheme === "dark" ? "active" : ""}`}
-          onClick={() => handleSchemeChange("dark")}
-          aria-label={copy.darkAria}
-          title={copy.darkTitle}
-        >
-          ☽
-        </button>
-      </span>
-    )
-  }
+const ThemeToggle = ({ locale = "en" }) => {
+  const scheme = useSyncExternalStore(subscribe, readScheme, () => "auto")
+  const copy = labels[locale]
 
   return (
     <span className="theme-toggle-group">
-      <button
-        className={`theme-btn ${colorScheme === "auto" ? "active" : ""}`}
-        onClick={() => handleSchemeChange("auto")}
-        aria-label={copy.autoAria}
-        title={copy.autoTitle}
-      >
-        <span className="theme-btn-icon">◐</span>
-        {copy.auto}
-      </button>
-      <button
-        className={`theme-btn ${colorScheme === "light" ? "active" : ""}`}
-        onClick={() => handleSchemeChange("light")}
-        aria-label={copy.lightAria}
-        title={copy.lightTitle}
-      >
-        <span className="theme-btn-icon">☀</span>
-        {copy.light}
-      </button>
-      <button
-        className={`theme-btn ${colorScheme === "dark" ? "active" : ""}`}
-        onClick={() => handleSchemeChange("dark")}
-        aria-label={copy.darkAria}
-        title={copy.darkTitle}
-      >
-        <span className="theme-btn-icon">☽</span>
-        {copy.dark}
-      </button>
+      {schemes.map((option) => (
+        <button
+          key={option}
+          className="theme-btn"
+          aria-pressed={scheme === option}
+          title={copy[`${option}Title`]}
+          onClick={() => applyScheme(option)}
+        >
+          {copy[option]}
+        </button>
+      ))}
     </span>
   )
 }

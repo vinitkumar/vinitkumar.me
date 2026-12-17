@@ -1,10 +1,11 @@
 import React from "react"
+import Seo from "../components/seo"
 import Layout from "../components/layout"
 import { StaticImage } from "gatsby-plugin-image"
 
 const UsesPage = ({ location }) => {
   return (
-    <Layout location={location} title="Uses">
+    <Layout location={location} title="Vinit Kumar">
       <h1>My Setup</h1>
       <p>
         This is the hardware I use for software development, writing, and daily
@@ -55,3 +56,7 @@ const UsesPage = ({ location }) => {
 }
 
 export default UsesPage
+
+export const Head = ({ location }) => (
+  <Seo title="My Setup" pathname={location.pathname} />
+)

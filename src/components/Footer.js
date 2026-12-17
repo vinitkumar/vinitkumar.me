@@ -7,7 +7,7 @@ const FONTS_URL = "https://github.com/vinitkumar/berka-mono-closer"
 const footerCopy = {
   en: {
     tagline:
-      "Writing about robust systems, open source, tools, AI workflows, and engineering craft.",
+      "I write about the software I build and what happens after the first release.",
     elsewhere: "Elsewhere",
     site: "Site",
     mail: "Mail",
@@ -22,7 +22,7 @@ const footerCopy = {
   },
   ja: {
     tagline:
-      "堅牢なシステム、オープンソース、開発ツール、AIを活用したワークフロー、そしてエンジニアリングの技術について書いています。",
+      "自分で作ったソフトウェアと、最初のリリースの後に起きることについて書いています。",
     elsewhere: "リンク",
     site: "サイト",
     mail: "メール",
@@ -38,6 +38,7 @@ const footerCopy = {
 }
 
 const elsewhereLinks = [
+  { href: "https://www.linkedin.com/in/vinitatlinkedin/", label: "LinkedIn" },
   { href: "https://github.com/vinitkumar", label: "GitHub" },
   { href: "https://bsky.app/profile/vinitkme.bsky.social", label: "Bluesky" },
   { href: "https://fosstodon.org/@vinitkme", label: "Mastodon" },
