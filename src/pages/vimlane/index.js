@@ -1,6 +1,10 @@
 import React, { useRef, useState } from "react"
 import Layout from "../../components/layout"
 import Seo from "../../components/seo"
+import {
+  VimlaneContact,
+  VimlanePolicyLinks,
+} from "../../components/VimlanePolicy"
 import { SITE_URL } from "../../data/person"
 import appIcon from "../../../content/assets/vimlane/vimlane.png"
 import editorDark from "../../../content/assets/vimlane/editor-dark.png"
@@ -31,6 +35,7 @@ const VimlanePage = ({ location }) => {
           <a href="#vimlane-features">Features</a>
           <a href="#vimlane-pricing">Pricing</a>
           <a href="#vimlane-questions">Questions</a>
+          <a href="#vimlane-policies">Policies</a>
         </nav>
         <header className="hero">
           <div className="hero-copy">
@@ -321,6 +326,7 @@ const VimlanePage = ({ location }) => {
               Try it with your own setup first. If it fits the way you work,
               it’s yours.
             </p>
+            <VimlanePolicyLinks />
           </div>
           <div className="price-card">
             <div className="price-label">Vimlane for macOS</div>
@@ -399,18 +405,17 @@ const VimlanePage = ({ location }) => {
             <details>
               <summary>How do I get help?</summary>
               <p>
-                For questions about Vimlane, contact{" "}
-                <a href="mailto:mail@vinitkumar.me?subject=Vimlane">
-                  mail@vinitkumar.me
-                </a>
-                .
+                For questions about Vimlane, contact <VimlaneContact />.
               </p>
             </details>
           </div>
         </section>
-        <p className="fine vimlane-rights">
-          Vimlane is proprietary software. Product artwork © Vinit Kumar.
-        </p>
+        <footer id="vimlane-policies">
+          <VimlanePolicyLinks />
+          <p className="fine vimlane-rights">
+            Vimlane is proprietary software. Product artwork © Vinit Kumar.
+          </p>
+        </footer>
         <dialog
           ref={dialog}
           aria-labelledby="vimlane-dialog-title"

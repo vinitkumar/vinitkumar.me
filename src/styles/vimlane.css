@@ -419,6 +419,39 @@
 .vimlane-page .pricing-copy p + p {
   margin-top: 0.85rem;
 }
+.vimlane-policy-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.vimlane-page .vimlane-policy-links {
+  margin-top: 1.25rem;
+}
+.vimlane-policy-links a {
+  text-decoration: underline 1px var(--gray-300);
+  text-underline-offset: 0.2em;
+}
+.vimlane-policy-links a:hover,
+.vimlane-policy-links a[aria-current="page"] {
+  text-decoration-color: currentColor;
+  color: var(--link-color);
+}
+.vimlane-policy header {
+  margin: 2.5rem 0 1.5rem;
+}
+.vimlane-policy h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  margin: 0 0 0.5rem;
+  text-wrap: balance;
+}
+.vimlane-policy header p {
+  font-size: var(--font-small);
+  color: var(--text-muted);
+}
 .vimlane-page .price-card {
   border: 1px solid var(--line);
   background: var(--card);
