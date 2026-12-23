@@ -336,6 +336,11 @@
   border-bottom: 1px solid #484f48;
 }
 .vimlane-page .command-card pre {
+  /* Override the blog code block theme in both site appearances. */
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   margin: 0;
