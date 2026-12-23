@@ -13,6 +13,7 @@ const footerCopy = {
     mail: "Mail",
     rss: "RSS feed",
     feyro: "Feyro camera app",
+    vimlane: "Vimlane for macOS",
     aiTransparency: "AI transparency",
     sponsor: "Sponsor on GitHub",
     license: "CC BY-NC-SA 4.0",
@@ -28,6 +29,7 @@ const footerCopy = {
     mail: "メール",
     rss: "RSSフィード",
     feyro: "Feyro カメラアプリ (EN)",
+    vimlane: "Vimlane (EN)",
     aiTransparency: "AI利用の透明性 (EN)",
     sponsor: "GitHubでスポンサー",
     license: "CC BY-NC-SA 4.0",
@@ -76,6 +78,7 @@ const Footer = ({ locale = "en" }) => {
           <p className="footer-label">{copy.site}</p>
           <a href="/rss.xml">{copy.rss}</a>
           <a href="/feyro/">{copy.feyro}</a>
+          <a href="/vimlane/">{copy.vimlane}</a>
           <a href="/ai-transparency">{copy.aiTransparency}</a>
           <ExternalLink href="https://github.com/sponsors/vinitkumar">
             {copy.sponsor}

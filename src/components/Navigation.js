@@ -8,6 +8,7 @@ const navigationCopy = {
     internalLinks: [
       { to: "/about", label: "About" },
       { to: "/feyro/", label: "Feyro" },
+      { to: "/vimlane/", label: "Vimlane" },
       { to: "/resume", label: "Resume" },
       { to: "/til", label: "TIL" },
       { to: "/stats", label: "Stats" },
@@ -27,6 +28,7 @@ const navigationCopy = {
         label: "プロフィール",
       },
       { to: "/feyro/", label: "Feyro (EN)" },
+      { to: "/vimlane/", label: "Vimlane (EN)" },
       { to: "/resume", label: "履歴書" },
       { to: "/til", label: "TIL (EN)" },
       {
