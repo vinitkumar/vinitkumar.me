@@ -1,0 +1,657 @@
+.vimlane-page {
+  --muted: var(--text-muted);
+  --bg: var(--background);
+  --card: var(--background-card);
+  --line: var(--gray-line);
+  --surface: var(--gray-100);
+  --link: var(--link-color);
+  --mono: var(--font-family-code);
+  font-family: var(--font-family-body);
+  font-size: 1rem;
+  line-height: 1.58;
+}
+.vimlane-page .vimlane-rights {
+  margin: 1rem 0 0;
+}
+.vimlane-page * {
+  box-sizing: border-box;
+}
+.vimlane-page img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.vimlane-page a {
+  color: inherit;
+  text-decoration: none;
+}
+.vimlane-page a:hover {
+  color: var(--link);
+}
+.vimlane-page button {
+  font: inherit;
+  cursor: pointer;
+}
+.vimlane-page button,
+.vimlane-page a,
+.vimlane-page summary {
+  touch-action: manipulation;
+}
+.vimlane-page button:focus-visible,
+.vimlane-page a:focus-visible,
+.vimlane-page summary:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 4px;
+}
+.vimlane-page h1,
+.vimlane-page h2,
+.vimlane-page h3,
+.vimlane-page p,
+.vimlane-page figure {
+  margin: 0;
+}
+.vimlane-page p {
+  color: var(--muted);
+}
+.vimlane-page h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.11;
+}
+.vimlane-page h3 {
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.vimlane-page .product-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  margin-bottom: 2.6rem;
+  color: var(--muted);
+}
+.vimlane-page .product-nav a[aria-current] {
+  color: var(--link);
+}
+.vimlane-page .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(1.6rem, 4vw, 3.6rem);
+  align-items: center;
+  padding: 0 0 3.2rem;
+  border-bottom: 1px solid var(--line);
+}
+.vimlane-page .product-name {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.17rem;
+  font-weight: 650;
+  margin-left: -0.42rem;
+  margin-bottom: 1.2rem;
+}
+.vimlane-page .product-name img {
+  width: 62px;
+  height: 62px;
+}
+.vimlane-page .hero h1 {
+  font-size: clamp(2.65rem, 4.5vw, 4.25rem);
+  line-height: 1.02;
+  font-weight: 500;
+  letter-spacing: -0.058em;
+  margin-bottom: 1.2rem;
+}
+.vimlane-page .intro {
+  font-size: 1.08rem;
+  line-height: 1.62;
+  max-width: 34rem;
+}
+.vimlane-page .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.1rem;
+  align-items: center;
+  margin: 1.65rem 0 1rem;
+}
+.vimlane-page .cta {
+  background: var(--text);
+  border: 1px solid var(--text);
+  color: var(--bg);
+  font-size: 0.94rem;
+  line-height: 1.35;
+  font-weight: 650;
+  padding: 0.9rem 1.1rem;
+  border-radius: 2px;
+  text-align: center;
+  white-space: normal;
+}
+.vimlane-page .cta:hover {
+  background: var(--link);
+  border-color: var(--link);
+  color: var(--bg);
+}
+.vimlane-page .cta span {
+  font-weight: 500;
+}
+.vimlane-page .text-button {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0.2rem 0;
+  color: var(--text);
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.vimlane-page .text-button:hover {
+  color: var(--link);
+  border-color: var(--link);
+}
+.vimlane-page .platform {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.vimlane-page .platform span {
+  margin: 0 0.2rem;
+}
+.vimlane-page .preview-note {
+  font-size: 0.81rem;
+  margin-top: 0.45rem;
+  color: var(--muted);
+}
+.vimlane-page .hero-visual {
+  min-width: 0;
+}
+.vimlane-page .window-stage {
+  padding: clamp(0.6rem, 2.1vw, 1.45rem);
+  background: #e4e5e1;
+  background: linear-gradient(145deg, #e8eae4, #d4d9d7);
+  border: 1px solid #d0d3cf;
+  border-radius: 4px;
+}
+.vimlane-page .window-stage img {
+  display: block;
+  border-radius: 5px;
+  width: 100%;
+  box-shadow: 0 15px 28px -13px #18232485;
+  outline: 1px solid #0002;
+}
+.vimlane-page .hero-visual figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.vimlane-page .appearance-toggle {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.vimlane-page .appearance-toggle button {
+  font-size: 0.82rem;
+  line-height: 1.2;
+  padding: 0.35rem 0.6rem;
+  color: var(--muted);
+  border: none;
+  background: transparent;
+}
+.vimlane-page .appearance-toggle button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+.vimlane-page .section {
+  padding: 3rem 0 3.15rem;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+.vimlane-page .section-head {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: start;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+.vimlane-page .section-head p {
+  font-size: 1.02rem;
+  max-width: 26rem;
+}
+.vimlane-page .feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2.6rem;
+}
+.vimlane-page .feature {
+  border-top: 1px solid var(--line);
+  padding: 1.2rem 0 1.4rem;
+}
+.vimlane-page .feature h3 {
+  margin: 0 0 0.5rem;
+}
+.vimlane-page .feature p {
+  max-width: 32rem;
+}
+.vimlane-page .workflow-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.vimlane-page .workflow-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.vimlane-page .shot-mat {
+  height: clamp(13rem, 26vw, 20rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.vimlane-page .shot-mat img {
+  height: auto;
+  width: auto;
+  max-height: 100%;
+  max-width: 100%;
+  border-radius: 5px;
+  box-shadow: 0 9px 19px #0002;
+  outline: 1px solid #0001;
+}
+.vimlane-page .workflow-copy {
+  padding: 1.1rem 0 0.25rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.6rem 0.5rem;
+  align-items: start;
+}
+.vimlane-page .workflow-copy p {
+  grid-column: 1/-1;
+}
+.vimlane-page .workflow-copy h3 {
+  align-self: center;
+}
+.vimlane-page .fine {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.vimlane-page kbd {
+  border: 1px solid var(--line);
+  font: 500 0.9rem var(--mono);
+  padding: 0.32rem 0.58rem;
+  border-radius: 3px;
+  color: var(--text);
+  background: var(--card);
+  white-space: nowrap;
+}
+.vimlane-page .agent-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 3rem;
+  align-items: center;
+}
+.vimlane-page .agent-section h2 {
+  margin-bottom: 1rem;
+}
+.vimlane-page .agent-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.55rem;
+  margin: 1rem 0;
+}
+.vimlane-page .agent-list span {
+  font-size: 0.85rem;
+  border: 1px solid var(--line);
+  padding: 0.22rem 0.56rem;
+  border-radius: 2px;
+  color: var(--text);
+}
+.vimlane-page .command-card {
+  color: #e1e6de;
+  background: #202522;
+  min-width: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.vimlane-page .terminal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #b4bdb5;
+  padding: 0.6rem 1rem;
+  font: 400 0.8rem var(--mono);
+  border-bottom: 1px solid #484f48;
+}
+.vimlane-page .command-card pre {
+  /* Override the blog code block theme in both site appearances. */
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 1.25rem;
+  font: 400 0.86rem/1.65 var(--mono);
+}
+.vimlane-page .comment {
+  color: #a6b8ab;
+}
+.vimlane-page .prompt {
+  color: #67d8a7;
+}
+.vimlane-page .benchmark-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+.vimlane-page .big-stat {
+  display: block;
+  font-weight: 500;
+  font-size: clamp(2.9rem, 5.4vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+}
+.vimlane-page .big-stat span {
+  font-size: 0.43em;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+.vimlane-page .benchmark-main > div > p {
+  margin-top: 0.4rem;
+}
+.vimlane-page .bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.vimlane-page .bar-row {
+  display: grid;
+  grid-template-columns: 4.3rem 1fr 4.5rem;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.vimlane-page .bar-row strong {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.vimlane-page .track {
+  height: 11px;
+  background: var(--surface);
+}
+.vimlane-page .bar {
+  height: 100%;
+}
+.vimlane-page .bar.vimlane {
+  width: 61.75%;
+  background: #50876e;
+}
+.vimlane-page .bar.macvim {
+  width: 86.25%;
+  background: #969b97;
+}
+.vimlane-page .pricing-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+.vimlane-page .pricing-copy h2 {
+  margin-bottom: 1rem;
+}
+.vimlane-page .pricing-copy p + p {
+  margin-top: 0.85rem;
+}
+.vimlane-page .price-card {
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 1.6rem 1.75rem;
+  border-radius: 3px;
+}
+.vimlane-page .price-label {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.85rem;
+}
+.vimlane-page .price {
+  font-weight: 500;
+  font-size: 2.5rem;
+  letter-spacing: -0.06em;
+  line-height: 1.04;
+}
+.vimlane-page .price span {
+  display: block;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-top: 0.35rem;
+}
+.vimlane-page .price-card ul {
+  list-style: none;
+  padding: 1.05rem 0 1.3rem;
+  margin: 0;
+}
+.vimlane-page .price-card li {
+  color: var(--muted);
+  font-size: 0.96rem;
+  position: relative;
+  padding-left: 1.1rem;
+  margin: 0 0 0.42rem;
+}
+.vimlane-page .price-card li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #50876e;
+}
+.vimlane-page .full {
+  width: 100%;
+  display: block;
+}
+.vimlane-page .center {
+  display: block;
+  margin: 1rem auto;
+}
+.vimlane-page .price-card .fine {
+  margin-top: 0.55rem;
+}
+.vimlane-page .faq {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 2rem 3rem;
+}
+.vimlane-page .questions {
+  border-top: 1px solid var(--line);
+}
+.vimlane-page details {
+  border-bottom: 1px solid var(--line);
+  padding: 0.9rem 0;
+}
+.vimlane-page details:last-child {
+  border-bottom: 0;
+}
+.vimlane-page summary {
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.vimlane-page summary::-webkit-details-marker {
+  display: none;
+}
+.vimlane-page summary::after {
+  content: "+";
+  font: 400 1.25rem/1 var(--mono);
+  color: var(--muted);
+}
+.vimlane-page details[open] summary::after {
+  content: "−";
+}
+.vimlane-page details p {
+  margin: 0.65rem 1.25rem 0 0;
+  font-size: 0.97rem;
+}
+.vimlane-page details p a {
+  text-decoration: underline;
+  color: var(--link);
+}
+.vimlane-page details code {
+  font: 0.85em var(--mono);
+  background: var(--surface);
+  padding: 0.14rem 0.3rem;
+  border-radius: 2px;
+}
+.vimlane-page dialog {
+  margin: auto;
+  max-width: min(420px, calc(100vw - 2rem));
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--card);
+  color: var(--text);
+  padding: 1.6rem 1.75rem 1.75rem;
+  box-shadow: 0 20px 60px #0003;
+}
+.vimlane-page dialog::backdrop {
+  background: #151715a0;
+}
+.vimlane-page dialog form {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+.vimlane-page dialog img {
+  margin-left: -0.45rem;
+}
+.vimlane-page dialog h2 {
+  margin: 0.5rem 0 0.8rem;
+  font-size: 2rem;
+}
+.vimlane-page dialog .dialog-primary {
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.vimlane-page dialog .dialog-explanation {
+  margin-bottom: 1.35rem;
+}
+.vimlane-page .close {
+  position: absolute;
+  right: -0.2rem;
+  top: -0.1rem;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  width: 36px;
+  height: 36px;
+  font-size: 1.65rem;
+}
+@media (max-width: 800px) {
+  .vimlane-page .product-nav {
+    margin-bottom: 1.85rem;
+  }
+  .vimlane-page .hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .vimlane-page .hero h1 {
+    font-size: clamp(2.75rem, 8.5vw, 4.4rem);
+  }
+  .vimlane-page .hero-copy {
+    max-width: 42rem;
+  }
+  .vimlane-page .hero-visual {
+    max-width: 42rem;
+  }
+  .vimlane-page .window-stage {
+    padding: 1rem;
+  }
+  .vimlane-page .section-head {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+  .vimlane-page .section-head p {
+    max-width: 36rem;
+  }
+  .vimlane-page .agent-section,
+  .vimlane-page .benchmark-main,
+  .vimlane-page .pricing-section,
+  .vimlane-page .faq {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+  .vimlane-page .section {
+    padding: 2.35rem 0;
+  }
+  .vimlane-page .desktop-break {
+    display: none;
+  }
+  .vimlane-page .faq h2 {
+    margin-bottom: 0.2rem;
+  }
+}
+@media (max-width: 520px) {
+  .vimlane-page .feature-grid,
+  .vimlane-page .workflow-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .vimlane-page .feature-grid {
+    gap: 0;
+  }
+  .vimlane-page .section-head {
+    margin-bottom: 1.5rem;
+  }
+  .vimlane-page .hero-actions {
+    gap: 1rem;
+  }
+  .vimlane-page .hero-actions .cta {
+    padding: 0.85rem 1rem;
+  }
+  .vimlane-page .hero-actions .text-button {
+    font-size: 0.9rem;
+  }
+  .vimlane-page .window-stage {
+    padding: 0.6rem;
+  }
+  .vimlane-page .shot-mat {
+    height: 14rem;
+  }
+  .vimlane-page .product-name {
+    margin-bottom: 0.85rem;
+  }
+  .vimlane-page .price-card {
+    padding: 1.25rem;
+  }
+  .vimlane-page .bar-row {
+    gap: 0.5rem;
+  }
+  .vimlane-page .hero-visual figcaption {
+    font-size: 0.75rem;
+  }
+  .vimlane-page .appearance-toggle button {
+    font-size: 0.78rem;
+  }
+}
