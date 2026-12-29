@@ -1,6 +1,6 @@
 /* Audio player, drawn as a flat faceplate: planes, hairlines and dots.
    Nothing imitates plastic or depth. Sizes are in cqi so the drawing keeps
-   its proportions at any width; orange marks the play control and the
+   its proportions at any width; the signal colour marks the play control and the
    playhead, the two things that are live. */
 .radio {
   container-type: inline-size;
@@ -175,7 +175,7 @@
   width: 10.4cqi;
   height: 10.4cqi;
   background: var(--signal);
-  color: #20211f;
+  color: var(--signal-ink);
 }
 
 .radio-controls button:hover {

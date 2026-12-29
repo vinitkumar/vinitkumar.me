@@ -22,7 +22,7 @@ const homeCopy = {
     eyebrow: "Principal Engineer · Django CMS Fellow",
     featured: "Featured",
     featuredWriting: "Featured writing",
-    headline: "I like code that lasts.",
+    headline: "Build things that last.",
     intro: (
       <>
         I released <Link to="/13-years-of-json2xml/">json2xml</Link> in 2013 and
@@ -47,7 +47,7 @@ const homeCopy = {
     eyebrow: "プリンシパルエンジニア · Django CMS フェロー",
     featured: "注目",
     featuredWriting: "注目の記事",
-    headline: "長く使えるコードが好きです。",
+    headline: "長く使えるものを作る。",
     intro: (
       <>
         2013年に公開した<Link to="/13-years-of-json2xml/">json2xml</Link>

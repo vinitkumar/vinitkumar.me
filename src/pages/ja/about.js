@@ -4,7 +4,7 @@ import { Link, useStaticQuery, graphql } from "gatsby"
 import Layout from "../../components/layout"
 import Seo from "../../components/seo"
 import { getLanguageAlternates } from "../../utils/i18n"
-import portrait from "../../../content/assets/vinit.png"
+import portrait from "../../../content/assets/vinit-portrait.webp"
 
 const startDate = new Date("2013-02-01")
 
@@ -166,7 +166,7 @@ const JapaneseAbout = ({ location }) => {
 
           <div className="about-portrait">
             <div className="about-portrait-frame">
-              <img alt="Vinit Kumarのポートレート" src={portrait} />
+              <img alt="Vinit Kumarのポートレート" src={portrait} width={1790} height={2048} />
             </div>
           </div>
 
