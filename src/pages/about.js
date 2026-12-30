@@ -2,7 +2,7 @@ import React from "react"
 import { Link, useStaticQuery, graphql } from "gatsby"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
-import portrait from "../../content/assets/vinit.png"
+import portrait from "../../content/assets/vinit-portrait.webp"
 import { getLanguageAlternates } from "../utils/i18n"
 import {
   career,
@@ -99,7 +99,7 @@ const AboutIndex = (props) => {
 
           <div className="about-portrait">
             <div className="about-portrait-frame">
-              <img alt="Portrait of Vinit Kumar" src={portrait} />
+              <img alt="Portrait of Vinit Kumar" src={portrait} width={1790} height={2048} />
             </div>
           </div>
 
