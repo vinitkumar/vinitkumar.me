@@ -36,9 +36,7 @@ There is something liberating about building software without waiting for permis
 
 Feyro allowed me to combine my interest in photography with engineering. Gotcha reflected my belief that software can be useful, thoughtfully designed, and respectful of people's privacy.
 
-These projects also made me think beyond my career. I want to create things that belong to me, establish independent sources of income, and eventually have greater control over how I spend my time.
-
-I may not have reached that destination yet, but I have started walking towards it.
+I build these projects for the sheer fun of it and for the love of engineering.
 
 ## The people who make it worthwhile
 
